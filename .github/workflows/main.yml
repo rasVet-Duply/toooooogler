@@ -29,6 +29,13 @@ jobs:
             Copy-Item "out/$arch/TouchGuard.exe" "release/TouchGuard-$arch.exe"
           }
 
+      - name: Upload artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: TouchGuard-exe
+          path: release/*.exe
+          if-no-files-found: error
+
       - name: Publish release
         shell: pwsh
         env:
