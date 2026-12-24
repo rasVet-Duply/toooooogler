@@ -1,0 +1,36 @@
+<Window x:Class="TouchGuard.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="TouchGuard" Width="560" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+  Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+  FontFamily="Segoe UI Variable Text, Segoe UI" Foreground="White">
+  <Border Background="#F51D242C" BorderBrush="#414A54" BorderThickness="1" CornerRadius="12">
+    <DockPanel>
+      <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" Background="#182028" Height="40" MouseLeftButtonDown="Drag">
+        <Button DockPanel.Dock="Right" Content="✕" Width="44" Click="HideClick" ToolTip="Hide to tray"/>
+        <Button DockPanel.Dock="Right" Content="—" Width="44" Click="HideClick" ToolTip="Hide to tray"/>
+        <TextBlock Text="TouchGuard &amp; Input Blocker" Margin="18,0" VerticalAlignment="Center" FontSize="15"/>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="24,8,18,12">
+        <Button DockPanel.Dock="Right" Content="⚙  Settings" Padding="8,4" Click="SettingsClick"/>
+        <TextBlock x:Name="Status" Foreground="#9AA5B0" VerticalAlignment="Center"/>
+      </DockPanel>
+      <StackPanel x:Name="SettingsPanel" DockPanel.Dock="Bottom" Margin="26,6" Visibility="Collapsed">
+        <DockPanel>
+          <ComboBox x:Name="Minutes" DockPanel.Dock="Right" Width="70" SelectionChanged="SettingChanged"/>
+          <TextBlock Text="Auto-unlock keyboard and mouse after (minutes)" VerticalAlignment="Center"/>
+        </DockPanel>
+        <CheckBox x:Name="Notify" Style="{StaticResource Switch}" Content="Show notifications" Margin="0,10" Click="SettingChanged"/>
+        <Button Content="Unlock everything and exit" Background="#2A323B" Padding="8" Click="ExitClick"/>
+      </StackPanel>
+      <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="26,10,12,0">
+        <CheckBox x:Name="TouchSwitch" Style="{StaticResource Switch}" Content="Touchscreen lock" Click="SwitchClick"/>
+        <CheckBox x:Name="KeySwitch" Style="{StaticResource Switch}" Content="Keyboard lock" Click="SwitchClick"/>
+        <CheckBox x:Name="MouseSwitch" Style="{StaticResource Switch}" Content="Mouse/pad lock" Click="SwitchClick"/>
+      </UniformGrid>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Rows" Margin="26,8,26,0"/>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</Window>
